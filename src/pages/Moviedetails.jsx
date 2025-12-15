@@ -10,7 +10,9 @@ export const Moviedetails = () => {
 
   const url = `https://api.themoviedb.org/3/movie/${id}?api_key=${key}`;
 
-  const image = movie.poster_path ? `https://image.tmdb.org/t/p/original${movie.poster_path}`:bkup;
+  const image = movie.poster_path
+    ? `https://image.tmdb.org/t/p/original${movie.poster_path}`
+    : bkup;
 
   useEffect(() => {
     async function fetchMovie() {
@@ -18,7 +20,6 @@ export const Moviedetails = () => {
       const data = await res.json();
       setMovie(data);
     }
-
     fetchMovie();
   }, []);
 
@@ -29,62 +30,92 @@ export const Moviedetails = () => {
   }, [movie?.title]);
 
   return (
-    <main className="container">
-      <h5 className='text-danger card-title text-primary title-overflow-2'>
-        {movie.title}
-      </h5>
-      <div className="row">
-        <div className="col-md-4">
-          <img src={image} className='img-fluid img-thumbnail'/></div>
-          <div className="col-md-8">
-            <h3 className='text-primary'>{movie.title}</h3>
-            <p className='lead'>{movie.overview}</p>
+    <main className="bg-dark text-light min-vh-100 pt-5">
+      <div className="container py-4">
 
-            {movie.genres ? (
-              <p className='d-flex gap-3'>
+        {/* Title */}
+        <h3 className="text-warning fw-bold mb-4">
+          {movie.title}
+        </h3>
+
+        <div className="row g-4">
+
+          {/* Poster */}
+          <div className="col-md-4">
+            <img
+              src={image}
+              alt={movie.title}
+              className="img-fluid rounded shadow border border-secondary"
+            />
+          </div>
+
+          {/* Details */}
+          <div className="col-md-8">
+
+            <p className="lead text-light opacity-75">
+              {movie.overview}
+            </p>
+
+            {/* Genres */}
+            {movie.genres && (
+              <div className="mb-3">
                 {movie.genres.map((genre) => (
-                  <span key={genre.id} className="badge bg-danger me-2">
+                  <span
+                    key={genre.id}
+                    className="badge bg-warning text-dark me-2 mb-2"
+                  >
                     {genre.name}
                   </span>
                 ))}
-              </p>
-            ) : ""}
+              </div>
+            )}
 
-          
-          <p className='mt-2'>
-            <i className='bi bi-star-fill text-warning'></i>{movie.vote_average} | 
-            <i className='bi bi-people-fill text-success'></i>{movie.vote_count} votes
-          </p>
+            {/* Ratings */}
+            <p className="mt-3">
+              <i className="bi bi-star-fill text-warning me-1"></i>
+              {movie.vote_average}
+              <span className="mx-2">|</span>
+              <i className="bi bi-people-fill text-success me-1"></i>
+              {movie.vote_count} votes
+            </p>
 
-          {/* //tables for more details */}
-          <table className='table table-bordered w-50 mt-4'>
-            <tbody>
-              <tr>
-                <th>Runtime</th>
-                <td>{convertMinutesToHours(movie.runtime)}</td>
-              </tr>
-
+            {/* Table */}
+            <table className="table table-dark table-bordered w-75 mt-4">
+              <tbody>
                 <tr>
-                <th>Budget</th>
-                <td>{movie.budget}</td>
-              </tr>
+                  <th>Runtime</th>
+                  <td>{convertMinutesToHours(movie.runtime)}</td>
+                </tr>
+                <tr>
+                  <th>Budget</th>
+                  <td>${movie.budget?.toLocaleString()}</td>
+                </tr>
+                <tr>
+                  <th>Revenue</th>
+                  <td>${movie.revenue?.toLocaleString()}</td>
+                </tr>
+                <tr>
+                  <th>Release Date</th>
+                  <td>{movie.release_date}</td>
+                </tr>
+              </tbody>
+            </table>
 
+            {/* IMDB Button */}
+            {movie.imdb_id && (
+              <a
+                className="btn btn-warning text-dark fw-semibold mt-2"
+                target="_blank"
+                rel="noreferrer"
+                href={`https://www.imdb.com/title/${movie.imdb_id}`}
+              >
+                View on IMDb
+              </a>
+            )}
 
-               <tr>
-               <th>Revenue</th>
-                <td>{movie.revenue}</td>
-              </tr>
-
-               <tr>
-                <th>Release date</th>
-                <td>{movie.release_date} </td>
-              </tr>
-            </tbody>
-          </table>
-
-          {/* give imbd data */}
-          <a className='btn btn-warning' target='_blank' href=  {`https://www.imdb.com/title/${movie.imdb_id}`}>View in IMDB</a>
+          </div>
         </div>
+
       </div>
     </main>
   );

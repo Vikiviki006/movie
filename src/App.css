@@ -1,15 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geum:ital,wght@0,300..900;1,300..900&display=swap');
+
 * {
-  font-family: "Geom", sans-serif;
+  font-family: "Geum", sans-serif;
   font-optical-sizing: auto;
-  font-weight: <weight>;
   font-style: normal;
 }
 
-body{
-    min-height: 75rem;
-    padding: 4.5rem;
+/* Correct body styling */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 4.5rem; /* ONLY for fixed navbar */
+  background-color: #000; /* matches dark cinema theme */
 }
+
 
 .card-img-top{
     height: 25rem;
@@ -31,4 +35,8 @@ body{
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+html {
+  scroll-behavior: smooth;
 }
